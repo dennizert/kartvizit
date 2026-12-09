@@ -1,0 +1,9 @@
+{
+  "sirket": "DS Bio ve Nano Teknoloji",
+  "web": "https://dsbionano.com",
+  "kisiler": [
+    {"id": "deniz-ertekin", "ad": "Deniz", "soyad": "Ertekin", "unvan": "Product Owner / İş Analisti", "telefon": "+905543970627", "eposta": "deniz.ertekin@dstrace.com.tr"},
+    {"id": "huseyin-altingoz", "ad": "Hüseyin", "soyad": "Altıngöz", "unvan": "Projeler Genel Koordinatörü", "telefon": "+905322948896", "eposta": "huseyin.altingoz@dstrace.com.tr"},
+    {"id": "fulya-pak", "ad": "Fulya", "soyad": "Pak", "unvan": "Kalite Güvence Sorumlusu / Aşı Ar-Ge Sorumlusu", "telefon": "+905448799948", "eposta": "fulya.pak@dsbionano.com.tr"}
+  ]
+}

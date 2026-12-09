@@ -1,0 +1,14 @@
+{
+  "name": "kartvizit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DS Bio ve Nano Teknoloji dijital kartvizit üretici",
+  "scripts": {
+    "hepsi": "node kartvizit.js",
+    "dogrula": "python3 dogrula.py"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "qrcode": "^1.5.4"
+  }
+}
