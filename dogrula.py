@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Kart PNG'lerindeki ve link QR'larındaki kodları iki ayrı çözücüyle (OpenCV ve zbar) çözüp
 kisiler.json ile karşılaştırır. zbar kodlamayı tahmin eden bir okuyucudur; Türkçe karakterleri
@@ -127,9 +128,9 @@ def site_denetle(k, beklenen):
     html = (d / "index.html").read_text(encoding="utf-8")
     if DIS_ISTEK.search(html):
         sorun.append(f"HTML'de dış istek: {DIS_ISTEK.search(html).group(0)}")
-    if f'href="{k["id"]}.vcf"' not in html:
+    if not re.search(r'href="' + re.escape(k["id"]) + r'\.vcf(\?v=[0-9a-f]+)?"', html):
         sorun.append("Rehbere Kaydet bağlantısı yok")
-    if 'src="kart.png"' not in html or 'property="og:image" content="kart.png"' not in html:
+    if not re.search(r'src="kart\.png(\?v=[0-9a-f]+)?"', html) or not re.search(r'property="og:image" content="kart\.png(\?v=[0-9a-f]+)?"', html):
         sorun.append("kart.png / og:image bağlantısı yok")
     alt = re.search(r'<img[^>]*\balt="([^"]*)"', html)
     tel = re.sub(r"^\+90(\d{3})(\d{3})(\d{2})(\d{2})$", r"+90 \1 \2 \3 \4", k["telefon"])

@@ -356,6 +356,8 @@ footer{padding:0 max(5vw,16px) 32px;font-size:14px;color:var(--sub)}
 // ---------- statik site (claude.ai dışında, ör. GitHub Pages) ----------
 // site/<id>/index.html yalnızca kart görseli + "Rehbere Kaydet" bağlantısı (<id>.vcf). JS yok, dış istek yok.
 function siteSayfa(k) {
+  // önbellek kırıcı: kişi bilgisi değişince adres değişir, telefon eski görseli göstermez
+  const v = require('crypto').createHash('sha1').update(JSON.stringify([k, veri.sirket, veri.web])).digest('hex').slice(0, 8);
   const ad = tamAd(k);
   const alt = `${ad}, ${k.unvan}, ${veri.sirket}. Telefon: ${telGoster(k.telefon)}. E-posta: ${k.eposta}`;
   return `<!DOCTYPE html>
@@ -366,7 +368,7 @@ function siteSayfa(k) {
 <title>${esc(ad)} | ${esc(veri.sirket)}</title>
 <meta name="description" content="${esc(ad)}, ${esc(k.unvan)} - dijital kartvizit">
 <meta property="og:title" content="${esc(ad)} | ${esc(veri.sirket)}">
-<meta property="og:image" content="kart.png">
+<meta property="og:image" content="kart.png?v=${v}">
 <meta name="theme-color" content="${RENK.gece}">
 <link rel="icon" href="data:,">
 <style>
@@ -382,8 +384,8 @@ svg{flex:none}
 </style>
 </head>
 <body>
-<img src="kart.png" width="1700" height="1000" alt="${esc(alt)}">
-<a href="${esc(k.id)}.vcf" type="text/vcard"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c.9-4.2 3.8-6.3 7-6.3s6.1 2.1 7 6.3M19 8v6M16 11h6"/></g></svg>Rehbere Kaydet</a>
+<img src="kart.png?v=${v}" width="1700" height="1000" alt="${esc(alt)}">
+<a href="${esc(k.id)}.vcf?v=${v}" type="text/vcard"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c.9-4.2 3.8-6.3 7-6.3s6.1 2.1 7 6.3M19 8v6M16 11h6"/></g></svg>Rehbere Kaydet</a>
 </body>
 </html>
 `;
